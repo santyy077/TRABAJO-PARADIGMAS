@@ -1,16 +1,13 @@
 {
-  "name": "ala-1-listatareas",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "name": "ala1-listatareas",
+  "type": "module",
   "dependencies": {
-    "readline-sync": "^1.4.10"
+    "readline-sync": "^1.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/readline-sync": "^1.4.8",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
