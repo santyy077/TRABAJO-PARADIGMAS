@@ -1,3 +1,5 @@
+import type { Tarea } from '../modelos/Tarea.js';
+
 export function mostrarMenuPrincipal() {
     console.log(`
         ==========================
@@ -23,14 +25,14 @@ export function mostrarMenuVertareas() {
     `);
 }
 
-export function mostrarDetallesTarea(tarea, dificultadFormateada) {
+export function mostrarDetallesTarea(tarea: Tarea, dificultadFormateada: string) {
     console.log(`
         ==========================
             DETALLES DE LA TAREA
         ==========================
         titulo: ${tarea.titulo}
         descripcion: ${tarea.descripcion}
-        Estado: ${tarea.Estado}
+        Estado: ${tarea.estado}
         dificultad: ${dificultadFormateada}
         creacion: ${tarea.creacion}
         ultimaEdicion: ${tarea.ultimaEdicion}

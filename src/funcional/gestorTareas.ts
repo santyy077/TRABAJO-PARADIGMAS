@@ -1,5 +1,5 @@
-import { Tarea } from '../models/Tarea.js';
-import { EstadoTarea } from '../models/tipos.js';
+import type { Tarea } from '../modelos/Tarea.js';
+import type { EstadoTarea } from '../modelos/tipos.js';
 
 /**
  * Agrega una nueva tarea a la lista de forma inmutable (funcion pura).

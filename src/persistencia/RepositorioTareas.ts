@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { Tarea } from '../models/Tarea.js';
-import { TareaDTO } from '../models/tipos.js';
+import { Tarea } from '../modelos/Tarea.js';
+import type { TareaDTO } from '../modelos/tipos.js';
 
 /**
  * Gestiona la persistencia asincrónica de tareas en formato JSON.
@@ -38,6 +38,7 @@ export class RepositorioTareas {
             if (!Array.isArray(parsed)) {
                 return [];
             }
+
 
             return parsed.map((dto: TareaDTO) => Tarea.fromJSON(dto));
         } catch (error: unknown) {

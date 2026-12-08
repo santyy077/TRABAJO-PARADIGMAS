@@ -1,12 +1,12 @@
 
 import rl from 'readline-sync';
-import { mostrarMenuPrincipal, mostrarMenuVertareas, mostrarDetallesTarea } from './menu.js';
-import { crearTarea,cargarTareas, obtenerTareas, buscarTareasPorTitulo, obtenerTareaPorId } from './tareas.js';
-import { formatearDificultad, formatearEstado } from './formatter.js';
+import { mostrarMenuPrincipal, mostrarMenuVertareas, mostrarDetallesTarea } from './ui/menu.js';
+import { crearTarea, cargarTareas, obtenerTareas, buscarTareasPorTitulo, obtenerTareaPorId } from './modelos/Tarea.js';
+import { formatearDificultad, formatearEstado } from './ui/formatter.js';
 
 crearTarea('Aprender Node', 'Practicar imports y exports', '2', '2026-12-31', 'p');
 
- async function manejarEdicion(tarea) {
+async function manejarEdicion(tarea) {
     console.log('\n--- Modo Edicion ---');
     console.log('(Presiona ENTER para mantener el valor actual o ingresa un ESPACIO para borrarlo)');
 
@@ -41,7 +41,7 @@ function mostrarListado(tareas, titulo) {
         }
 
         const opcion = rl.question('\nIngresa el ID de la tarea para ver detalles, o 0 para volver: ');
-        
+
         if (opcion === '0') break;
 
         const tareaEncontrada = obtenerTareaPorId(opcion);
@@ -50,7 +50,7 @@ function mostrarListado(tareas, titulo) {
             while (enDetalle) {
                 mostrarDetallesTarea(tareaEncontrada, formatearDificultad(tareaEncontrada.dificultad));
                 const accion = rl.question('Presiona "E" para editar, o "0" para volver: ');
-                
+
                 if (accion === '0') enDetalle = false;
                 else if (accion.toLowerCase() === 'e') manejarEdicion(tareaEncontrada);
                 else console.log(' Opcion no valida.');
@@ -68,19 +68,19 @@ function flujoVerTareas() {
 
         switch (opcion) {
             case '1':
-                mostrarListado(obtenerTareas(), 'Todas las Tareas'); 
+                mostrarListado(obtenerTareas(), 'Todas las Tareas');
                 break;
-            case '2': 
-            mostrarListado(obtenerTareas('pendiente'), 'Tareas Pendientes');
-             break;
+            case '2':
+                mostrarListado(obtenerTareas('pendiente'), 'Tareas Pendientes');
+                break;
             case '3':
-                 mostrarListado(obtenerTareas('en curso'), 'Tareas En Curso');
-                  break;
+                mostrarListado(obtenerTareas('en curso'), 'Tareas En Curso');
+                break;
             case '4':
-                 mostrarListado(obtenerTareas('terminada'), 'Tareas Terminadas');
-                  break;
-            case '0': 
-            return;
+                mostrarListado(obtenerTareas('terminada'), 'Tareas Terminadas');
+                break;
+            case '0':
+                return;
             default: console.log(' Opcion no valida.');
         }
     }
@@ -92,19 +92,19 @@ function flujoAgregarTarea() {
     while (!titulo.trim()) {
         titulo = rl.question('Titulo (Obligatorio): ');
     }
-    
+
     const descripcion = rl.question('Descripcion (Opcional): ');
     const estadoInput = rl.question('Estado (1.Pendiente 2.En Curso 3.Terminada) [Por defecto: Pendiente]: ');
     const difInput = rl.question('Dificultad (1.Facil 2.Media 3.Dificil) [Por defecto: Facil]: ');
     const vencimiento = rl.question('Vencimiento YYYY-MM-DD (Opcional): ');
 
     const estado = formatearEstado(estadoInput);
-    
+
     crearTarea(titulo, descripcion, difInput, vencimiento, estado);
     console.log('\n✅ ¡Tarea guardada correctamente!');
 }
 
- async function iniciarApp() {
+async function iniciarApp() {
 
     await cargarTareas();
 
