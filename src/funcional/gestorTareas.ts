@@ -1,5 +1,5 @@
-import type { Tarea } from '../modelos/Tarea.js';
-import type { EstadoTarea } from '../modelos/tipos.js';
+import { Tarea } from '../models/Tarea.js';
+import { DificultadTarea, EstadoTarea, EstadisticasTareas } from '../models/tipos.js';
 
 /**
  * Agrega una nueva tarea a la lista de forma inmutable (funcion pura).
@@ -61,3 +61,63 @@ export const obtenerTareasPorEstadoOrdenadasFunc = (
 ): Tarea[] => {
     return ordenarPorVencimientoFunc(filtrarTareasPorEstadoFunc(tareas, estado));
 };
+
+export const buscarTareaPorTituloFunc = ( tareas :  readonly Tarea[], textoBusqueda : string) : Tarea[] => {
+    const activas = obtenerTareasActivasFunc(tareas);
+    const termino = textoBusqueda.trim().toLowerCase();
+    if( termino === '') return activas;
+    return activas.filter((t) => t.titulo.toLowerCase().includes(termino) || (t.descripcion?.toLowerCase().includes(termino) ?? false) ) ;
+}
+
+export const contarPorEstadoFunc = (tareas: readonly Tarea[]) : Record<EstadoTarea, number> => {
+    const activas = obtenerTareasActivasFunc(tareas);
+    const inicial : Record<EstadoTarea, number> = {
+        PENDING : 0,
+        IN_PROGRESS: 0,
+        FINISHED : 0,
+        CANCELED : 0,
+    };
+    return activas.reduce((acc,tarea) => {
+
+        return {...acc,[tarea.estado] : acc[tarea.estado] + 1};
+     }, inicial);
+
+}
+
+export const contarPorDificultadFunc = (tareas: readonly Tarea[]): Record<DificultadTarea,  number> => {
+
+    const activas = obtenerTareasActivasFunc(tareas);
+    const inicial : Record<DificultadTarea, number> = {
+        Facil : 0,
+        Medio : 0,
+        Dificil : 0,
+    };
+
+    return activas.reduce((acc,tarea) => {
+        return{...acc, [tarea.dificultad] : acc[tarea.dificultad] + 1};
+    }, inicial);
+
+}
+
+export const calcularPorcentajeFunc = (cantidad: number, total : number) : number => {
+    if( total === 0) {
+        return 0 ;
+    }
+    return Number(((cantidad / total) * 100).toFixed(2));
+}
+
+export const calcularEstadisticasFunc = (tareas: readonly Tarea[]) : EstadisticasTareas =>  {
+
+    const activas = obtenerTareasActivasFunc(tareas);
+    const total = activas.length;
+    const conteoEstados = contarPorEstadoFunc(activas);
+    const conteoDificultad = contarPorDificultadFunc(activas);
+
+}
+
+
+
+
+
+
+
