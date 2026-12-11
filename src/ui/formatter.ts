@@ -1,4 +1,29 @@
-import type { DificultadTarea, EstadoTarea } from "../modelos/tipos.js";
+import type { DificultadTarea, EstadoTarea, PrioridadTarea } from "../modelos/tipos.js";
+
+
+export function formatearEstadoLegible(estado: EstadoTarea): string {
+    switch (estado) {
+        case 'PENDING':
+            return 'Pendiente';
+        case 'IN_PROGRESS':
+            return 'En Curso';
+        case 'FINISHED':
+            return 'Terminada';
+        case 'CANCELED':
+            return 'Cancelada';
+    }
+}
+
+export function formatearPrioridad(prioridad: PrioridadTarea): string {
+    switch (prioridad) {
+        case 'BAJA':
+            return 'Baja';
+        case 'MEDIA':
+            return 'Media';
+        case 'ALTA':
+            return 'Alta';
+    }
+}
 
 export function formatearDificultad(dificultad: DificultadTarea | string | number): string {
     const diff = String(dificultad).toLocaleLowerCase().trim();
@@ -59,6 +84,8 @@ export function formatearEstado(texto: string): EstadoTarea {
         default:
             return 'PENDING';
     }
+
+
 
 
 

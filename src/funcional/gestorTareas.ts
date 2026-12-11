@@ -1,5 +1,5 @@
 import { Tarea } from '../modelos/Tarea.js';
-import type { DificultadTarea, EstadoTarea, EstadisticasTareas } from '../modelos/tipos.js';
+import type { CriterioOrden, DificultadTarea, EstadoTarea, EstadisticasTareas } from '../modelos/tipos.js';
 
 /**
  * Agrega una nueva tarea a la lista de forma inmutable (funcion pura).
@@ -27,10 +27,8 @@ export const obtenerTareasActivasFunc = (tareas: readonly Tarea[]): Tarea[] => {
  * @param estadoBuscado Estado por el cual se desea filtrar.
  * @returns Nuevo arreglo con las tareas activas que tienen ese estado.
  */
-export const filtrarTareasPorEstadoFunc = (
-    tareas: readonly Tarea[],
-    estadoBuscado: EstadoTarea
-): Tarea[] => {
+
+export const filtrarTareasPorEstadoFunc = (tareas: readonly Tarea[], estadoBuscado: EstadoTarea): Tarea[] => {
     return obtenerTareasActivasFunc(tareas).filter((t) => t.estado === estadoBuscado);
 };
 
@@ -132,7 +130,78 @@ export const calcularEstadisticasFunc = (tareas: readonly Tarea[]): Estadisticas
             Dificil: crearMetrica(conteoDificultad.Dificil),
         },
     };
-}
+};
+
+const estaAbiertaConVencimiento = (tarea: Tarea): boolean => {
+    return (
+        tarea.vencimiento !== null &&
+        tarea.estado !== 'FINISHED' &&
+        tarea.estado !== 'CANCELED'
+    );
+};
+
+/**
+ * Filtra las tareas activas que ya vencieron.
+ */
+
+export const obtenerTareasVencidasFunc = (tareas: readonly Tarea[]): Tarea[] => {
+    const hoy = new Date().toISOString().slice(0, 10);
+    return obtenerTareasActivasFunc(tareas).filter(
+        (t) => estaAbiertaConVencimiento(t) && t.vencimiento! < hoy,
+    );
+};
+
+/**
+ * Filtra las tareas activas que vencen entre hoy y los proximos 7 dias.
+ */
+export const obtenerTareasPorVencerFunc = (tareas: readonly Tarea[]): Tarea[] => {
+
+    const hoy = new Date().toISOString().slice(0, 10);
+    const dentroDe7Dias = new Date();
+    dentroDe7Dias.setDate(dentroDe7Dias.getDate() + 7);
+    const limite = dentroDe7Dias.toISOString().slice(0, 10);
+
+    return obtenerTareasActivasFunc(tareas).filter(
+        (t) =>
+            estaAbiertaConVencimiento(t) &&
+            t.vencimiento! >= hoy &&
+            t.vencimiento! <= limite,
+    );
+};
+
+/**
+ * Filtra las tareas activas que tienen prioridad alta.
+ */
+export const obtenerTareasPrioridadAltaFunc = (tareas: readonly Tarea[]): Tarea[] => {
+    return obtenerTareasActivasFunc(tareas).filter((t) => t.prioridad === 'ALTA');
+};
+
+const PESOS_DIFICULTAD: Record<DificultadTarea, number> = {
+
+    Facil: 1,
+    Medio: 2,
+    Dificil: 3,
+};
+
+
+
+/**
+ * Ordena las tareas activas segun el criterio elegido sin mutar la lista original.
+ */
+export const ordenarTareasFunc = (tareas: readonly Tarea[], criterio: CriterioOrden): Tarea[] => {
+    const copia = [...obtenerTareasActivasFunc(tareas)];
+
+    if (criterio === 'VENCIMIENTO') {
+        return ordenarPorVencimientoFunc(copia);
+    }
+    if (criterio === 'TITULO') {
+        return copia.sort((a, b) => a.titulo.localeCompare(b.titulo));
+    }
+    if (criterio === 'CREACION') {
+        return copia.sort((a, b) => a.creacion.localeCompare(b.creacion));
+    }
+    return copia.sort((a, b) => PESOS_DIFICULTAD[a.dificultad] - PESOS_DIFICULTAD[b.dificultad]);
+};
 
 
 
