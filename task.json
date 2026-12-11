@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "id": "c4d7d9f4-74dc-4a6f-8b2a-a727b727b6f1",
+    "titulo": "Ir al super",
+    "descripcion": "Comprar pan, huevos, agua, gaseosa y regalos de navidad",
+    "estado": "PENDING",
+    "dificultad": "Facil",
+    "prioridad": "BAJA",
+    "creacion": "2026-12-11",
+    "ultimaEdicion": null,
+    "vencimiento": "2026-12-20",
+    "eliminada": false,
+    "relacionadas": []
+  },
+  {
+    "id": "f7c7bc83-bda2-4634-b00b-94a021ac7581",
+    "titulo": "Estudiar para los finales",
+    "descripcion": "Tengo que estudiar matematicas",
+    "estado": "IN_PROGRESS",
+    "dificultad": "Dificil",
+    "prioridad": "ALTA",
+    "creacion": "2026-12-11",
+    "ultimaEdicion": null,
+    "vencimiento": "2027-02-14",
+    "eliminada": false,
+    "relacionadas": []
+  },
+  {
+    "id": "15d20c9f-a140-42fa-8746-8ec67b5d92e0",
+    "titulo": "Ayudar a mi sobrina a estudiar",
+    "descripcion": "Tiene que estudiar las tablas",
+    "estado": "PENDING",
+    "dificultad": "Facil",
+    "prioridad": "ALTA",
+    "creacion": "2026-12-11",
+    "ultimaEdicion": null,
+    "vencimiento": "2026-12-22",
+    "eliminada": false,
+    "relacionadas": []
+  },
+  {
+    "id": "3fc8ce97-8961-4a4c-8b40-91d71624bb49",
+    "titulo": "Llevar a hostin al veterinario",
+    "descripcion": "Colocar las vacunas y preguntar por alguna pastilla o collar para las pulgas",
+    "estado": "PENDING",
+    "dificultad": "Dificil",
+    "prioridad": "ALTA",
+    "creacion": "2026-12-11",
+    "ultimaEdicion": null,
+    "vencimiento": "2027-01-10",
+    "eliminada": false,
+    "relacionadas": []
+  },
+  {
+    "id": "2ce01d88-702a-463a-a090-4fced0746391",
+    "titulo": "Estudiar para paradigmas",
+    "descripcion": "Estudiar para la defensa oral",
+    "estado": "IN_PROGRESS",
+    "dificultad": "Dificil",
+    "prioridad": "ALTA",
+    "creacion": "2026-12-11",
+    "ultimaEdicion": null,
+    "vencimiento": "2026-12-14",
+    "eliminada": false,
+    "relacionadas": []
+  }
+]
